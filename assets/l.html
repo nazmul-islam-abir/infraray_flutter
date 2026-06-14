@@ -1,0 +1,541 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>InfraRay Asset Hub | Precision Engineering</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&amp;family=JetBrains+Mono:wght@400;500&amp;family=Geist:wght@400;600;700;800&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<!-- Tailwind Config Based on DESIGN_SYSTEM_2 -->
+<script id="tailwind-config">
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            "colors": {
+                    "surface-tint": "#adc6ff",
+                    "secondary-fixed-dim": "#b7c8e1",
+                    "inverse-primary": "#005ac2",
+                    "surface-container-lowest": "#0c0e14",
+                    "primary-fixed": "#d8e2ff",
+                    "on-primary-fixed": "#001a42",
+                    "tertiary-fixed": "#acedff",
+                    "tertiary": "#4cd7f6",
+                    "secondary": "#b7c8e1",
+                    "on-primary-fixed-variant": "#004395",
+                    "error-container": "#93000a",
+                    "surface-container": "#1e1f26",
+                    "on-error-container": "#ffdad6",
+                    "surface-dim": "#111319",
+                    "on-surface": "#e2e2eb",
+                    "primary": "#adc6ff",
+                    "on-error": "#690005",
+                    "tertiary-container": "#009eb9",
+                    "surface": "#111319",
+                    "on-tertiary-container": "#002f38",
+                    "secondary-container": "#3a4a5f",
+                    "on-secondary-container": "#a9bad3",
+                    "surface-container-low": "#191b22",
+                    "surface-container-high": "#282a30",
+                    "outline-variant": "#424754",
+                    "background": "#0c0e14",
+                    "surface-variant": "#33343b",
+                    "outline": "#8c909f",
+                    "on-tertiary-fixed-variant": "#004e5c",
+                    "on-background": "#e2e2eb",
+                    "surface-bright": "#373940",
+                    "on-secondary-fixed": "#0b1c30",
+                    "on-primary": "#002e6a",
+                    "inverse-on-surface": "#2e3037",
+                    "surface-container-highest": "#33343b",
+                    "primary-container": "#4d8eff",
+                    "on-surface-variant": "#c2c6d6",
+                    "on-tertiary-fixed": "#001f26",
+                    "on-primary-container": "#00285d",
+                    "inverse-surface": "#e2e2eb",
+                    "secondary-fixed": "#d3e4fe",
+                    "on-tertiary": "#003640",
+                    "primary-fixed-dim": "#adc6ff",
+                    "error": "#ffb4ab",
+                    "tertiary-fixed-dim": "#4cd7f6",
+                    "on-secondary-fixed-variant": "#38485d",
+                    "on-secondary": "#213145"
+            },
+            "borderRadius": {
+                    "DEFAULT": "0.125rem",
+                    "lg": "0.25rem",
+                    "xl": "0.5rem",
+                    "full": "0.75rem"
+            },
+            "spacing": {
+                    "margin-desktop": "40px",
+                    "unit": "4px",
+                    "gutter": "24px",
+                    "container-max": "1440px",
+                    "margin-mobile": "16px"
+            },
+            "fontFamily": {
+                    "body-lg": ["Inter"],
+                    "headline-xl": ["Geist"],
+                    "body-md": ["Inter"],
+                    "headline-lg-mobile": ["Geist"],
+                    "label-md": ["JetBrains Mono"],
+                    "headline-md": ["Geist"],
+                    "headline-lg": ["Geist"]
+            },
+            "fontSize": {
+                    "body-lg": ["18px", {"lineHeight": "28px", "letterSpacing": "-0.01em", "fontWeight": "400"}],
+                    "headline-xl": ["48px", {"lineHeight": "56px", "letterSpacing": "-0.04em", "fontWeight": "700"}],
+                    "body-md": ["16px", {"lineHeight": "24px", "letterSpacing": "0em", "fontWeight": "400"}],
+                    "headline-lg-mobile": ["28px", {"lineHeight": "36px", "letterSpacing": "-0.02em", "fontWeight": "600"}],
+                    "label-md": ["14px", {"lineHeight": "20px", "letterSpacing": "0.02em", "fontWeight": "500"}],
+                    "headline-md": ["24px", {"lineHeight": "32px", "letterSpacing": "-0.02em", "fontWeight": "600"}],
+                    "headline-lg": ["32px", {"lineHeight": "40px", "letterSpacing": "-0.03em", "fontWeight": "600"}]
+            }
+          },
+        },
+      }
+    </script>
+<style>
+        :root {
+            --bg-color: #0c0e14;
+            --text-primary: #e2e2eb;
+            --text-secondary: #c2c6d6;
+            --border-color: rgba(66, 71, 84, 0.3);
+            --card-bg: rgba(25, 27, 34, 0.4);
+            --glass-bg: rgba(12, 14, 20, 0.85);
+            --accent-gradient: linear-gradient(135deg, #4d8eff 0%, #3b82f6 100%);
+            --grid-color: rgba(45, 51, 67, 0.2);
+        }
+
+        body { 
+            background-color: var(--bg-color); 
+            color: var(--text-primary); 
+            font-family: 'Geist', sans-serif; 
+            overflow-x: hidden;
+        }
+
+        .glass { 
+            backdrop-filter: blur(16px); 
+            -webkit-backdrop-filter: blur(16px); 
+            background: var(--glass-bg); 
+            border-color: var(--border-color);
+        }
+
+        .technical-grid { 
+            background-image: radial-gradient(var(--grid-color) 1px, transparent 1px); 
+            background-size: 40px 40px; 
+        }
+
+        .border-glow:hover { 
+            border-color: rgba(77, 142, 255, 0.5); 
+            box-shadow: 0 0 20px rgba(77, 142, 255, 0.1); 
+        }
+
+        .material-symbols-outlined { font-variation-settings: 'FILL' 0, 'wght' 300, 'GRAD' 0, 'opsz' 24; }
+        .gradient-button { background: var(--accent-gradient); transition: all 0.3s ease; }
+        .gradient-button:hover { filter: brightness(1.1); box-shadow: 0 4px 20px rgba(59, 130, 246, 0.3); }
+
+        .mobile-menu-overlay {
+            transition: transform 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        @media (max-width: 1024px) {
+            .desktop-nav { display: none; }
+        }
+    </style>
+</head>
+<body class="selection:bg-primary/30 min-h-screen">
+<!-- Desktop & Mobile Header -->
+<nav class="fixed top-0 left-0 w-full z-50 glass border-b border-white/5 h-16 lg:h-[72px]">
+<div class="max-w-container-max mx-auto px-margin-mobile lg:px-margin-desktop flex justify-between items-center h-full">
+<div class="flex items-center gap-8 lg:gap-12">
+<span class="text-headline-md font-bold tracking-tight text-primary">InfraRay</span>
+<div class="hidden lg:flex items-center gap-8 desktop-nav">
+<a class="text-primary border-b-2 border-primary pb-1 font-label-md text-label-md" href="#">Unity Engine</a>
+<a class="text-on-surface-variant hover:text-primary transition-colors font-label-md text-label-md" href="#">Unreal Engine</a>
+<a class="text-on-surface-variant hover:text-primary transition-colors font-label-md text-label-md" href="#">Website</a>
+<a class="text-on-surface-variant hover:text-primary transition-colors font-label-md text-label-md" href="#">Project Hub</a>
+</div>
+</div>
+<div class="flex items-center gap-4 lg:gap-6">
+<div class="hidden md:flex bg-surface-container/40 rounded-full px-4 py-1.5 border border-outline-variant/20 items-center gap-3">
+<span class="material-symbols-outlined text-[18px] text-outline">search</span>
+<input class="bg-transparent border-none focus:ring-0 text-body-md font-body-md w-32 xl:w-48 p-0 placeholder:text-outline/50" placeholder="Search assets..." type="text"/>
+</div>
+<div class="w-8 h-8 lg:w-9 lg:h-9 rounded-full overflow-hidden border border-outline-variant/30 hidden sm:block">
+<img alt="User" class="w-full h-full object-cover" src="https://lh3.googleusercontent.com/aida-public/AB6AXuCp1OcjM2QqemnNNucRolXNQY_wLdrCgMynGobkBXlbFt5eKkYBdCS36d4y2kJjrhStxtpSyNrzgauUpxMs6GSLkCOmZWy5Aeb-LGFBaNKGBNWwXFrRJd84sDMGA8uGrkWJ9hT2yBI28QNPYHDkvaBqseddRfAkAoRtiw7SceQUHKxXh8HU8iZGc_OodCsHxuQTkZ3WvdN0r7AzUS6lMz3xWn62fUIG2xYVlNvj3IdEQUgb3uOwovdOk0fNbYaSDxxGP_IqiFEvuLc"/>
+</div>
+<!-- Hamburger Menu Button -->
+<button class="lg:hidden p-2 text-on-surface-variant" id="menu-open">
+<span class="material-symbols-outlined text-[28px]">menu</span>
+</button>
+</div>
+</div>
+</nav>
+<!-- Mobile Navigation Drawer -->
+<div class="fixed inset-0 z-[60] bg-background/95 backdrop-blur-xl translate-x-full mobile-menu-overlay lg:hidden" id="mobile-menu">
+<div class="flex flex-col h-full">
+<div class="flex justify-between items-center px-margin-mobile h-16 border-b border-white/5">
+<span class="text-headline-md font-bold text-primary">Menu</span>
+<button class="p-2 text-on-surface-variant" id="menu-close">
+<span class="material-symbols-outlined text-[28px]">close</span>
+</button>
+</div>
+<div class="flex flex-col p-8 gap-8 overflow-y-auto">
+<a class="text-headline-md font-semibold text-primary" href="#">Unity Hub</a>
+<a class="text-headline-md font-semibold text-on-surface" href="#">Unreal Hub</a>
+<a class="text-headline-md font-semibold text-on-surface" href="#">Project Hub</a>
+<a class="text-headline-md font-semibold text-on-surface" href="#">Website</a>
+<div class="mt-8 pt-8 border-t border-white/5 space-y-6">
+<div class="bg-surface-container/60 rounded-2xl p-4 flex items-center gap-4 border border-white/5">
+<img alt="User" class="w-12 h-12 rounded-full border border-primary/30" src="https://lh3.googleusercontent.com/aida-public/AB6AXuCp1OcjM2QqemnNNucRolXNQY_wLdrCgMynGobkBXlbFt5eKkYBdCS36d4y2kJjrhStxtpSyNrzgauUpxMs6GSLkCOmZWy5Aeb-LGFBaNKGBNWwXFrRJd84sDMGA8uGrkWJ9hT2yBI28QNPYHDkvaBqseddRfAkAoRtiw7SceQUHKxXh8HU8iZGc_OodCsHxuQTkZ3WvdN0r7AzUS6lMz3xWn62fUIG2xYVlNvj3IdEQUgb3uOwovdOk0fNbYaSDxxGP_IqiFEvuLc"/>
+<div>
+<div class="font-bold text-on-surface">Dev Account</div>
+<div class="text-sm text-outline">Pro Tier Active</div>
+</div>
+</div>
+<button class="w-full gradient-button text-on-primary py-4 rounded-2xl font-bold">Manage Assets</button>
+</div>
+</div>
+</div>
+</div>
+<main class="pt-16 lg:pt-[72px]">
+<!-- Hero Section -->
+<section class="relative min-h-[70vh] lg:min-h-[85vh] flex items-center technical-grid">
+<div class="absolute inset-0 bg-gradient-to-b from-transparent via-background/60 to-background"></div>
+<div class="max-w-container-max mx-auto px-margin-mobile lg:px-margin-desktop w-full relative z-10 py-16 lg:py-24">
+<div class="grid lg:grid-cols-2 gap-12 lg:gap-20 items-center">
+<div class="space-y-6 lg:space-y-10 text-center lg:text-left">
+<div class="inline-flex items-center gap-3 bg-primary/10 border border-primary/20 px-5 py-2 rounded-full">
+<span class="w-1.5 h-1.5 rounded-full bg-primary animate-pulse"></span>
+<span class="text-[12px] font-medium tracking-widest uppercase text-primary">v4.2 PRO HUB</span>
+</div>
+<h1 class="text-headline-lg-mobile md:text-headline-lg lg:text-headline-xl font-bold text-on-background leading-tight lg:leading-[1.1] tracking-tight">
+                        Infrastructure for <span class="text-primary italic">High-Fidelity</span> Worlds.
+                    </h1>
+<p class="text-body-md lg:text-body-lg text-on-surface-variant max-w-xl mx-auto lg:mx-0 leading-relaxed opacity-80">
+                        Enterprise-grade pipelines, shaders, and assets optimized for high-performance real-time environments. Built for developers.
+                    </p>
+<div class="flex flex-col sm:flex-row justify-center lg:justify-start gap-4 pt-4">
+<button class="gradient-button text-on-primary px-10 py-4 rounded-full font-semibold text-[16px] flex items-center justify-center gap-2 active:scale-95">
+                            Explore Catalog
+                            <span class="material-symbols-outlined text-[18px]">arrow_forward</span>
+</button>
+<button class="border border-outline-variant/30 bg-white/5 backdrop-blur-md text-on-surface px-10 py-4 rounded-full font-medium text-[16px] hover:bg-white/10 transition-all active:scale-95">
+                            Community
+                        </button>
+</div>
+<!-- Stats Grid -->
+<div class="grid grid-cols-3 gap-4 lg:gap-12 pt-8 lg:pt-12">
+<div class="text-center lg:text-left">
+<div class="text-headline-md lg:text-[28px] font-bold text-primary">2.5k+</div>
+<div class="text-[10px] lg:text-[11px] uppercase tracking-widest text-outline font-medium">Assets</div>
+</div>
+<div class="text-center lg:text-left border-x border-outline-variant/20 px-2 lg:px-0">
+<div class="text-headline-md lg:text-[28px] font-bold text-primary">48h</div>
+<div class="text-[10px] lg:text-[11px] uppercase tracking-widest text-outline font-medium">Support</div>
+</div>
+<div class="text-center lg:text-left">
+<div class="text-headline-md lg:text-[28px] font-bold text-primary">99%</div>
+<div class="text-[10px] lg:text-[11px] uppercase tracking-widest text-outline font-medium">Uptime</div>
+</div>
+</div>
+</div>
+<!-- Featured Preview -->
+<div class="relative group mt-8 lg:mt-0">
+<div class="absolute -inset-2 bg-primary/20 blur-3xl rounded-full opacity-50 group-hover:opacity-100 transition-opacity"></div>
+<div class="relative aspect-video rounded-2xl lg:rounded-3xl border border-outline-variant/20 bg-surface-container-low/40 overflow-hidden shadow-2xl">
+<img class="w-full h-full object-cover opacity-90 transition-transform duration-700 group-hover:scale-105" src="https://lh3.googleusercontent.com/aida-public/AB6AXuC_X0TEXDatzm96QYC6em0ZsZiWABHg5PuNjmblg6MUvs7qs6NZkWzO2oc_pJz6mXXdnVj9E7XTs0yrPGvm4Kbic7wBTag01SlQfU-iq1U61XwFPDWFM4DFuAQHqBkGNovrjJfA-6hc8HZ90umoYO65fkHoQFgMjmf8T8aqZFduegLg9iBkGnNZByNdVGTCkXWcUrcWckT-dFYMN9yXK3eZKPRfGyOuFe99pnZyqM3aP5LXVl62o07x1pf5mH0PBY_rPX3gXtP0HPU"/>
+<div class="absolute inset-0 bg-gradient-to-t from-background/90 via-transparent to-transparent"></div>
+<div class="absolute bottom-4 left-4 right-4 lg:bottom-8 lg:left-8 lg:right-8 p-4 lg:p-5 glass rounded-xl lg:rounded-2xl border border-white/5">
+<div class="flex justify-between items-center">
+<div>
+<div class="text-[9px] lg:text-[10px] tracking-widest text-primary font-bold uppercase mb-0.5 lg:mb-1">Featured</div>
+<div class="text-sm lg:text-body-md font-semibold text-white">Cyber-City Kit 2.0</div>
+</div>
+<button class="w-9 h-9 lg:w-10 lg:h-10 rounded-full bg-primary flex items-center justify-center text-on-primary">
+<span class="material-symbols-outlined text-[20px]" style="font-variation-settings: 'FILL' 1;">play_arrow</span>
+</button>
+</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+</section>
+<!-- Professional Workflows -->
+<section class="py-20 lg:py-32">
+<div class="max-w-container-max mx-auto px-margin-mobile lg:px-margin-desktop">
+<div class="flex flex-col md:flex-row justify-between items-start md:items-end gap-6 mb-12 lg:mb-20">
+<div class="max-w-2xl">
+<h2 class="text-headline-lg-mobile lg:text-headline-lg font-bold mb-4 lg:mb-6">Built for Professionals</h2>
+<p class="text-body-md lg:text-body-lg text-on-surface-variant opacity-70">Every asset is rigorouslly tested against industry-standard memory and performance benchmarks. Guaranteed zero broken references.</p>
+</div>
+<div class="hidden md:flex gap-3">
+<button class="w-12 h-12 flex items-center justify-center border border-outline-variant/20 rounded-full hover:bg-surface-variant transition-colors">
+<span class="material-symbols-outlined">chevron_left</span>
+</button>
+<button class="w-12 h-12 flex items-center justify-center border border-outline-variant/20 rounded-full hover:bg-surface-variant transition-colors">
+<span class="material-symbols-outlined">chevron_right</span>
+</button>
+</div>
+</div>
+<div class="grid md:grid-cols-2 lg:grid-cols-3 gap-6 lg:gap-10">
+<!-- Card 1 -->
+<div class="p-8 lg:p-10 rounded-[24px] lg:rounded-[32px] border border-outline-variant/10 bg-surface-container-low/30 border-glow transition-all">
+<div class="w-12 h-12 rounded-2xl bg-primary/10 flex items-center justify-center mb-6 lg:mb-8 text-primary">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">verified</span>
+</div>
+<h3 class="text-headline-md font-semibold mb-3 lg:mb-4">Verification</h3>
+<p class="text-body-md text-on-surface-variant opacity-70 leading-relaxed">Technical audit before listing. Guaranteed zero broken references and production-ready metadata.</p>
+</div>
+<!-- Card 2 -->
+<div class="p-8 lg:p-10 rounded-[24px] lg:rounded-[32px] border border-outline-variant/10 bg-surface-container-low/30 border-glow transition-all">
+<div class="w-12 h-12 rounded-2xl bg-tertiary/10 flex items-center justify-center mb-6 lg:mb-8 text-tertiary">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">speed</span>
+</div>
+<h3 class="text-headline-md font-semibold mb-3 lg:mb-4">Optimization</h3>
+<p class="text-body-md text-on-surface-variant opacity-70 leading-relaxed">Level of Detail systems included with all 3D assets to ensure peak performance across platforms.</p>
+</div>
+<!-- Card 3 -->
+<div class="p-8 lg:p-10 rounded-[24px] lg:rounded-[32px] border border-outline-variant/10 bg-surface-container-low/30 border-glow transition-all md:col-span-2 lg:col-span-1">
+<div class="w-12 h-12 rounded-2xl bg-secondary/10 flex items-center justify-center mb-6 lg:mb-8 text-secondary">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">terminal</span>
+</div>
+<h3 class="text-headline-md font-semibold mb-3 lg:mb-4">Code Quality</h3>
+<p class="text-body-md text-on-surface-variant opacity-70 leading-relaxed">Modular scripts following SOLID principles for easy integration and enterprise-level scalability.</p>
+</div>
+</div>
+</div>
+</section>
+<!-- Multi-Engine split -->
+<section class="py-16 lg:py-24 bg-surface-container-lowest">
+<div class="max-w-container-max mx-auto px-margin-mobile lg:px-margin-desktop">
+<div class="grid lg:grid-cols-2 gap-6 lg:gap-10">
+<!-- Unity -->
+<div class="group relative aspect-video lg:aspect-[16/10] rounded-[24px] lg:rounded-[40px] overflow-hidden border border-white/5">
+<img class="absolute inset-0 w-full h-full object-cover transition-transform duration-1000 group-hover:scale-105 opacity-60" src="https://lh3.googleusercontent.com/aida-public/AB6AXuAZexpkNHh8K7rWSJrUa2IspwDGvdHc_xGZq09XDSx-poq_1NzdYJ6o8DPAikVSx4H_ZGEZeITGmsF3-zDb4NDbtiWL16BSO9Yxp19AfZq_h5sh-w_0nJcv-olC4Xn3fCIoRNO0Ap6DqLnxy2bphezS7_tKUp0jeLJGNreqGu_NX1fhsR9oPB4Sk-ERHSEp0z4w-E2D81Z8-UAGQiT5I62ewEL3JDyN1dJqBFUZD9JNa3Han0U6zGqhX7xW8siiNN0br8v5w4ChFUI"/>
+<div class="absolute inset-0 bg-gradient-to-t from-background via-background/40 to-transparent"></div>
+<div class="absolute bottom-0 left-0 p-8 lg:p-12 w-full">
+<span class="text-[10px] lg:text-[11px] font-bold tracking-[0.2em] text-primary uppercase mb-2 lg:mb-3 block">Unity Pro</span>
+<h3 class="text-headline-md lg:text-headline-lg font-bold text-white mb-4 lg:mb-6">Industry Standard Materials</h3>
+<div class="flex flex-wrap gap-2 lg:gap-4">
+<span class="px-4 py-1.5 rounded-full glass border border-white/10 text-[12px] text-white/90">URP/HDRP Support</span>
+<span class="px-4 py-1.5 rounded-full glass border border-white/10 text-[12px] text-white/90">Addressables</span>
+</div>
+</div>
+</div>
+<!-- Unreal -->
+<div class="group relative aspect-video lg:aspect-[16/10] rounded-[24px] lg:rounded-[40px] overflow-hidden border border-white/5">
+<img class="absolute inset-0 w-full h-full object-cover transition-transform duration-1000 group-hover:scale-105 opacity-60" src="https://lh3.googleusercontent.com/aida-public/AB6AXuAPASidCY_j2SoZE7f5DDqxiqDevsIusdQNQP-rYX_HuO-7o7lTKNgsr0IhsvZvskhn5gClg0jGiCFGwrtQsOkn9VVgrf8yf1aUq_XzVV_wJfUglFXLuNedGhbDIKoc196Pf-Mz-_6rad7Q6a2DskTnQDLnA2lHvwevLdl56toZZSESz9gPAsa-DRluVaqkysH40mzXiRWcnyQpzVAJccEotJunlXj2-sxIr-FXgOD4TIE3zXHmq0LJFhYO_FkF2sk_5GnK7GOj3ms"/>
+<div class="absolute inset-0 bg-gradient-to-t from-background via-background/40 to-transparent"></div>
+<div class="absolute bottom-0 left-0 p-8 lg:p-12 w-full">
+<span class="text-[10px] lg:text-[11px] font-bold tracking-[0.2em] text-tertiary uppercase mb-2 lg:mb-3 block">Unreal Engine 5</span>
+<h3 class="text-headline-md lg:text-headline-lg font-bold text-white mb-4 lg:mb-6">Nanite &amp; Lumen Native</h3>
+<div class="flex flex-wrap gap-2 lg:gap-4">
+<span class="px-4 py-1.5 rounded-full glass border border-white/10 text-[12px] text-white/90">Lumen Ready</span>
+<span class="px-4 py-1.5 rounded-full glass border border-white/10 text-[12px] text-white/90">Chaos Physics</span>
+</div>
+</div>
+</div>
+</div>
+</div>
+</section>
+<!-- Latest Releases -->
+<section class="py-20 lg:py-32">
+<div class="max-w-container-max mx-auto px-margin-mobile lg:px-margin-desktop">
+<div class="flex justify-between items-center mb-10 lg:mb-16">
+<h2 class="text-headline-md lg:text-headline-lg font-bold">Latest Releases</h2>
+<a class="text-primary text-label-md flex items-center gap-2 font-semibold hover:opacity-80 transition-opacity" href="#">
+                    Full Catalog <span class="material-symbols-outlined text-[18px]">north_east</span>
+</a>
+</div>
+<div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6 lg:gap-8">
+<!-- Large Featured Bento -->
+<div class="sm:col-span-2 sm:row-span-2 bg-surface-container/20 border border-white/5 rounded-[24px] lg:rounded-[40px] overflow-hidden group flex flex-col">
+<div class="aspect-video relative overflow-hidden">
+<img class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700" src="https://lh3.googleusercontent.com/aida-public/AB6AXuAyt7KuZjcavKdJCKqScxEYl84QBhthUe7p5wIGrRqtr6xjkxXudPSV-x_8WqRBDpmqha3K83YV2u0ncOfQnnw7W4R6FpxLRM8gr5TpvInd3afR0O3B3GlYr9yHh1jFC54w1RURMnLsCJWZhNf_zCAUwXir5eGo9-T2WSh2WzScqbpnoIYClr1bUpngVOJBIs--byIlx274Bfo10T4djytpYYUJRkOIaZHDhMHYEhoMGP1M2nwDxVPQmZ3mqaXm54GgfNZlyc5qEqs"/>
+<div class="absolute top-4 left-4 lg:top-6 lg:left-6">
+<span class="px-4 py-1.5 bg-primary text-on-primary text-[10px] font-bold rounded-full uppercase tracking-widest shadow-xl">New Arrival</span>
+</div>
+</div>
+<div class="p-8 lg:p-10 flex-1 flex flex-col justify-between">
+<div>
+<h4 class="text-headline-md font-bold mb-3">Neo-Tokyo Skybox</h4>
+<p class="text-on-surface-variant mb-6 lg:mb-8 opacity-70">8K resolution, dynamic weather support, pre-configured lighting profiles.</p>
+</div>
+<div class="flex gap-4">
+<button class="flex-1 gradient-button text-on-primary py-4 rounded-xl lg:rounded-2xl font-bold active:scale-95">Download Pack</button>
+<button class="px-6 border border-outline-variant/20 rounded-xl lg:rounded-2xl hover:bg-white/5 transition-colors"><span class="material-symbols-outlined">visibility</span></button>
+</div>
+</div>
+</div>
+<!-- Small Cards -->
+<div class="bg-surface-container/20 border border-white/5 rounded-[24px] lg:rounded-[32px] overflow-hidden group p-5 lg:p-6">
+<div class="h-40 rounded-xl lg:rounded-2xl overflow-hidden mb-5 lg:mb-6">
+<img class="w-full h-full object-cover grayscale opacity-50 group-hover:grayscale-0 group-hover:opacity-100 transition-all duration-500" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBCRKQefsE5-yfOF6HOmaVIYXGd34xXpxrNrKqmlO2tQjK9hWRkbuZfAp_H0LMZra49zcRtiWmlMp3Ti96lwMrZzX96j6SBZJ8DGJhJ9Bt2t8jxx3BS773heyqzHA3nYGLXMnJJHemcHcnD6W2WstD0yS8VBxAGgdo9LJ72TILbCCAsFKVw_x0CZYCwsz4WMB0LgMWebLFE3HeQaKxmwGoSTLeXfi9Y62AZrbapNJHJHUhbX2wWjGn0ADypg4F82MhgG7INR-TSYpc"/>
+</div>
+<h4 class="font-bold text-[18px] mb-1">Compute Shader v2</h4>
+<p class="text-[12px] text-outline font-medium tracking-wide uppercase">Unity / HLSL</p>
+</div>
+<div class="bg-surface-container/20 border border-white/5 rounded-[24px] lg:rounded-[32px] overflow-hidden group p-5 lg:p-6">
+<div class="h-40 rounded-xl lg:rounded-2xl overflow-hidden mb-5 lg:mb-6">
+<img class="w-full h-full object-cover grayscale opacity-50 group-hover:grayscale-0 group-hover:opacity-100 transition-all duration-500" src="https://lh3.googleusercontent.com/aida-public/AB6AXuB_leWg8jzTloedS3Vr-ivRMwdmkUmEASzGngtROCBYzaoOTsIBBdvSH2HR790Q71wKJ4OV315KmU5E5SS69_uLUqKD4DOHM5cscPjrZb1gr7wEO9EZmZBaBsUy4p6nJXlyDJe4VZtXEQk2wO9nNhhb7XwVgYWXRbJbfGpBhseHYQwCZ2XYpHzt0gWwfz17i28FLaW0UJ0pmc5qFy5vFhDfXQU2D3mQarP8D1GJno466qLJvM-07P77v70Qy5yAUNGkpjc-70faRVo"/>
+</div>
+<h4 class="font-bold text-[18px] mb-1">Global VFX Bundle</h4>
+<p class="text-[12px] text-outline font-medium tracking-wide uppercase">Unreal / Niagara</p>
+</div>
+<div class="bg-surface-container/20 border border-white/5 rounded-[24px] lg:rounded-[32px] overflow-hidden group p-5 lg:p-6">
+<div class="h-40 rounded-xl lg:rounded-2xl overflow-hidden mb-5 lg:mb-6">
+<img class="w-full h-full object-cover grayscale opacity-50 group-hover:grayscale-0 group-hover:opacity-100 transition-all duration-500" src="https://lh3.googleusercontent.com/aida-public/AB6AXuCBu1GwRcduvaHAq4TJHtOWLPi10R8GQczY8wX4hFMXhNYPWT5o22-UDr8w6koDAQzrzTmUUGa1SqtrqcQ8KMU3xlTbXYTGOQxF_BSCTmFruKBP_UahVqnAykpZnmAcEG7a2u3VWy1Og8taLQMW5fuos1Qif275MAE3_fOTx0aBPLkDw707YjQdqELN8KDccdS-blhs-7nlCJcmI7ZekTvZqYzg8FcnNRjnKg9uJ8tybhitSfCBm6hiZjx_3QJPIT762EUqrzMm9xI"/>
+</div>
+<h4 class="font-bold text-[18px] mb-1">Input System Pro</h4>
+<p class="text-[12px] text-outline font-medium tracking-wide uppercase">Cross-Engine</p>
+</div>
+<div class="bg-surface-container/20 border border-white/5 rounded-[24px] lg:rounded-[32px] overflow-hidden group p-5 lg:p-6">
+<div class="h-40 rounded-xl lg:rounded-2xl overflow-hidden mb-5 lg:mb-6">
+<img class="w-full h-full object-cover grayscale opacity-50 group-hover:grayscale-0 group-hover:opacity-100 transition-all duration-500" src="https://lh3.googleusercontent.com/aida-public/AB6AXuA-5aEzWRg5nIWAbdUUHaPsjtngq8dBbAi0HiO5ScFWmP2GYh9IKkzzKlUVLNE6jGShI25oEp-c0aCveUbGgZ6sxBNGbH0XuqQHtsLJIIrxwMqs8ROIGA6PfEslPHe4ADpHiGLV3-CUx4kxPpZ0VOVgnqCyQtLBmhvFqMqoBCylI7Mn1s2m_clsqtMwTHA7E528lNESd0e6TQSYPB5010-WIKTyVkf8towqFg8m5p277vwEXkzbtyB_Myk2zPKZVD99uBscsHhFEx0"/>
+</div>
+<h4 class="font-bold text-[18px] mb-1">Procedural Animation</h4>
+<p class="text-[12px] text-outline font-medium tracking-wide uppercase">C++ / C#</p>
+</div>
+</div>
+</div>
+</section>
+<!-- Subscription CTA -->
+<section class="py-20 lg:py-32">
+<div class="max-w-container-max mx-auto px-margin-mobile lg:px-margin-desktop">
+<div class="bg-primary text-on-primary rounded-[32px] lg:rounded-[48px] p-10 md:p-16 lg:p-24 relative overflow-hidden flex flex-col lg:flex-row items-center justify-between gap-10 lg:gap-16">
+<div class="absolute inset-0 opacity-5 technical-grid"></div>
+<div class="max-w-xl relative z-10 text-center lg:text-left">
+<h2 class="text-headline-lg-mobile md:text-headline-lg lg:text-headline-xl font-bold mb-6 lg:mb-8 leading-tight">Stay ahead of the pipeline.</h2>
+<p class="text-body-md lg:text-body-lg text-on-primary/70">Weekly technical deep-dives and new high-fidelity assets delivered to your inbox.</p>
+</div>
+<div class="w-full md:w-auto relative z-10">
+<form class="flex flex-col sm:flex-row gap-4">
+<input class="bg-white/10 border border-white/20 rounded-xl lg:rounded-2xl px-8 py-4 lg:py-5 text-white placeholder:text-white/40 focus:ring-2 focus:ring-white/20 outline-none w-full sm:w-80 xl:w-96" placeholder="work@email.com" type="email"/>
+<button class="bg-white text-primary px-10 py-4 lg:py-5 rounded-xl lg:rounded-2xl font-bold hover:bg-opacity-90 transition-all active:scale-95 whitespace-nowrap">Subscribe</button>
+</form>
+<p class="mt-6 text-[11px] text-on-primary/50 font-medium tracking-wide text-center lg:text-left">Enterprise privacy standards. No spam.</p>
+</div>
+</div>
+</div>
+</section>
+<!-- Masterclass Section -->
+<section class="pb-20 lg:pb-32">
+<div class="max-w-container-max mx-auto px-margin-mobile lg:px-margin-desktop">
+<div class="bg-surface-container/20 rounded-[32px] lg:rounded-[48px] overflow-hidden border border-white/5">
+<div class="grid lg:grid-cols-2">
+<div class="relative group cursor-pointer aspect-square lg:aspect-auto">
+<img class="w-full h-full object-cover grayscale group-hover:grayscale-0 transition-all duration-1000" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDgZM3TtuGpkmuEylj3oH6IsgUdSpRlaWcKZMoFMEH5VBlBQAM-uZqc4X8ifXWVAikzTDRGMZ0yPT6nDtwwWIbbAtCJ0SMmgC9OZcGw1D3lnmB-xB_OUYYkKrXbdYgHWyDSEjXc1hLEtr1uZ-WC-fsTQ-ncwkFtzc5--mzEsO-9mfeTZUajCXnW-weXqfeGn9Cv-4fBmf2uToOvwGt03olaSVlI5mFJ5TkZH5JVVClR4MN2yV6BSojI6v99tgOaAPj4VjnjW3vy1XY"/>
+<div class="absolute inset-0 bg-primary/10 flex items-center justify-center opacity-0 group-hover:opacity-100 transition-opacity">
+<div class="w-20 h-20 lg:w-24 lg:h-24 bg-white text-primary rounded-full flex items-center justify-center shadow-2xl scale-90 group-hover:scale-100 transition-transform">
+<span class="material-symbols-outlined text-[40px] lg:text-[48px]" style="font-variation-settings: 'FILL' 1;">play_arrow</span>
+</div>
+</div>
+</div>
+<div class="p-10 lg:p-24 flex flex-col justify-center">
+<span class="text-[10px] lg:text-[11px] font-bold text-primary mb-4 lg:mb-6 tracking-[0.3em] uppercase">Masterclass Series</span>
+<h2 class="text-headline-lg-mobile lg:text-headline-lg font-bold mb-6 lg:mb-8 leading-tight">Mastering UE5 Lumen: Professional Lighting</h2>
+<p class="text-body-md lg:text-body-lg text-on-surface-variant mb-10 lg:mb-12 opacity-70">Senior Artist Alex Chen breaks down the lighting pipeline for our 'Cyber-City' asset. Learn to balance performance with cinematic quality.</p>
+<div class="flex items-center gap-4 lg:gap-6">
+<img alt="Author" class="w-12 h-12 lg:w-14 lg:h-14 rounded-full border-2 border-primary/20" src="https://lh3.googleusercontent.com/aida-public/AB6AXuAdvf6JK49oyb_8xXn6HvKJfY2SwHht7GNPTv9PzvyywEAGoX5Y2hmYRTh2cq3Sd4boc7zsLJw5ZhzUIF-Fr6gLWNXpDpMCbV6L_yz-xiNoa8Z--W5wfykAUqliPu6bsKIvAhVjs-VRjZXe9pHfjOmiU-pvILJ1NJ_SmK2DMQKqs0qXOpDCDyQiIhOCsxoahL_TQSIw7MPyB4mhGk0Ke2YnZOzpsNSv7T0oZ7HzdtO7wGtf8229c3EWqR6aNknV1HBfenV9Bs3vsFc"/>
+<div>
+<div class="font-bold text-sm lg:text-[18px]">Alex Chen</div>
+<div class="text-[11px] lg:text-[13px] text-outline font-medium uppercase tracking-wider">Lead Environment Artist</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+</section>
+</main>
+<!-- Footer -->
+<footer class="bg-surface-container-lowest border-t border-white/5 py-20 lg:py-24">
+<div class="max-w-container-max mx-auto px-margin-mobile lg:px-margin-desktop">
+<div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-12 lg:gap-16">
+<div class="space-y-6 lg:space-y-8">
+<span class="text-headline-md font-bold text-primary">InfraRay</span>
+<p class="text-body-md text-on-surface-variant opacity-60 leading-relaxed">Precision assets for next-gen worlds. Built for professionals, deployed with absolute confidence.</p>
+<div class="flex gap-4">
+<a class="w-10 h-10 rounded-full bg-white/5 border border-white/10 flex items-center justify-center text-outline hover:text-primary transition-colors" href="#">
+<span class="material-symbols-outlined text-[20px]">alternate_email</span>
+</a>
+<a class="w-10 h-10 rounded-full bg-white/5 border border-white/10 flex items-center justify-center text-outline hover:text-primary transition-colors" href="#">
+<span class="material-symbols-outlined text-[20px]">groups</span>
+</a>
+</div>
+</div>
+<div class="space-y-6">
+<h5 class="text-[11px] font-bold uppercase tracking-[0.2em] text-primary">Ecosystem</h5>
+<ul class="space-y-4">
+<li><a class="text-on-surface-variant hover:text-primary transition-colors text-body-md font-medium" href="#">Sitemap</a></li>
+<li><a class="text-on-surface-variant hover:text-primary transition-colors text-body-md font-medium" href="#">Telegram</a></li>
+<li><a class="text-on-surface-variant hover:text-primary transition-colors text-body-md font-medium" href="#">Marketplace</a></li>
+<li><a class="text-on-surface-variant hover:text-primary transition-colors text-body-md font-medium" href="#">Developers</a></li>
+</ul>
+</div>
+<div class="space-y-6">
+<h5 class="text-[11px] font-bold uppercase tracking-[0.2em] text-primary">Company</h5>
+<ul class="space-y-4">
+<li><a class="text-on-surface-variant hover:text-primary transition-colors text-body-md font-medium" href="#">Privacy Policy</a></li>
+<li><a class="text-on-surface-variant hover:text-primary transition-colors text-body-md font-medium" href="#">Terms of Use</a></li>
+<li><a class="text-on-surface-variant hover:text-primary transition-colors text-body-md font-medium" href="#">Licensing</a></li>
+<li><a class="text-on-surface-variant hover:text-primary transition-colors text-body-md font-medium" href="#">Contact Us</a></li>
+</ul>
+</div>
+<div class="space-y-8">
+<h5 class="text-[11px] font-bold uppercase tracking-[0.2em] text-primary">Updates</h5>
+<div class="flex">
+<input class="bg-surface-container/50 border border-outline-variant/20 rounded-l-xl px-5 py-3 w-full focus:ring-1 focus:ring-primary outline-none text-sm" placeholder="Email" type="text"/>
+<button class="bg-primary text-on-primary px-5 rounded-r-xl hover:brightness-110"><span class="material-symbols-outlined">arrow_forward</span></button>
+</div>
+<p class="text-[10px] text-outline font-medium tracking-widest uppercase">Professional Digital Infrastructure.</p>
+</div>
+</div>
+<div class="mt-20 lg:mt-24 pt-8 border-t border-white/5 text-center text-[10px] lg:text-[11px] text-outline font-medium tracking-[0.1em] uppercase">
+            © 2024 InfraRay Asset Hub. All rights reserved. Precision-engineered assets.
+        </div>
+</div>
+</footer>
+<script>
+    const menuOpen = document.getElementById('menu-open');
+    const menuClose = document.getElementById('menu-close');
+    const mobileMenu = document.getElementById('mobile-menu');
+
+    menuOpen.addEventListener('click', () => {
+        mobileMenu.classList.remove('translate-x-full');
+        document.body.style.overflow = 'hidden';
+    });
+
+    menuClose.addEventListener('click', () => {
+        mobileMenu.classList.add('translate-x-full');
+        document.body.style.overflow = '';
+    });
+
+    // Close menu when clicking on a link
+    mobileMenu.querySelectorAll('a').forEach(link => {
+        link.addEventListener('click', () => {
+            mobileMenu.classList.add('translate-x-full');
+            document.body.style.overflow = '';
+        });
+    });
+
+    // Smooth scroll for anchors
+    document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+        anchor.addEventListener('click', function (e) {
+            e.preventDefault();
+            const targetId = this.getAttribute('href').slice(1);
+            if (targetId) {
+                const target = document.getElementById(targetId);
+                if(target) {
+                    target.scrollIntoView({ behavior: 'smooth' });
+                }
+            }
+        });
+    });
+</script>
+</body></html>
